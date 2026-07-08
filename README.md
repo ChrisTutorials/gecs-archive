@@ -4,6 +4,15 @@
 
 Build scalable, maintainable games with clean separation of data and logic. GECS integrates seamlessly with Godot's node system while providing powerful query-based entity filtering.
 
+> [!NOTE]
+> **This is a vendored fork of [csprance/gecs](https://github.com/csprance/gecs).**
+> It exists to carry patches needed for headless / CI test execution that have
+> not landed upstream — notably a **headless parse-order deadlock** fix tracked
+> on the [`fix/headless-parse-deadlock`](../../tree/fix/headless-parse-deadlock)
+> branch. The install options below deliver **this fork**, not the upstream
+> Asset Library release. Upstream GECS is otherwise the source of truth for
+> features and examples; see [Divergence from upstream](#divergence-from-upstream).
+
 ## Key Features
 
 - 🎯 **Godot Integration** - Works with nodes, scenes, and editor
@@ -20,21 +29,26 @@ Godot 4.x (tested with 4.6+)
 
 ## Installation
 
-### Option A: Godot Asset Library
+> Install **this fork** to pick up the vendored patches. The Godot Asset Library
+> entry and the `csprance/gecs` submodule deliver upstream GECS, which does not
+> include them.
 
-Search for **"GECS"** in the Godot editor AssetLib tab and click Install.
+### Option A: Manual Copy
 
-### Option B: Manual Copy
+Download a release zip from this repo's [Releases](../../releases), copy `addons/gecs/` into your project, then enable the plugin in **Project Settings > Plugins**.
 
-Download the release zip, copy `addons/gecs/` into your project, then enable the plugin in **Project Settings > Plugins**.
-
-### Option C: Git Submodule
+### Option B: Git Submodule
 
 ```bash
-git submodule add -b release-v6.8.1 https://github.com/csprance/gecs.git addons/gecs
+git submodule add https://github.com/ChrisTutorials/gecs-vendored.git addons/gecs
 ```
 
 Then enable the plugin in **Project Settings > Plugins**.
+
+### Option C: Upstream Asset Library (no fork patches)
+
+If you do not need the vendored patches, you can install upstream GECS from the
+Godot editor AssetLib tab (search **"GECS"**) or `git submodule add -b release-v6.8.1 https://github.com/csprance/gecs.git addons/gecs`. That path does **not** include this fork's changes.
 
 ## Quick Start
 
@@ -121,8 +135,22 @@ func _process(delta: float) -> void:
 ## Community
 
 - **Discord**: [Join our community](https://discord.gg/eB43XU2tmn)
-- **Issues**: [Report bugs or request features](https://github.com/csprance/gecs/issues)
+- **Issues**: [Report bugs or request features](https://github.com/ChrisTutorials/gecs-vendored/issues)
 - **Discussions**: [Ask questions and share projects](https://github.com/csprance/gecs/discussions)
+
+## Divergence from upstream
+
+This fork tracks upstream [csprance/gecs](https://github.com/csprance/gecs)
+closely for features, API, and examples. It additionally carries:
+
+- **Headless parse-order deadlock fix** — on the
+  [`fix/headless-parse-deadlock`](../../tree/fix/headless-parse-deadlock)
+  branch, needed for headless `godot --headless` scans and CI test runs.
+- **Example/debugger theming** — minor debugger light-theme and example tweaks.
+
+Sync policy: rebase upstream commits onto this fork; keep fork-specific patches
+on their own branches (not squashed into the upstream-tracking history) so they
+remain easy to re-apply as upstream moves.
 
 ## License
 
